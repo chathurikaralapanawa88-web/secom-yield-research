@@ -1,0 +1,257 @@
+{
+  "settings": {
+    "crystals": 500,
+    "seed": 0,
+    "positions": [
+      0.02,
+      0.25,
+      0.45,
+      0.99
+    ],
+    "noise": "log-normal factor, median 1, sigma ln(1.8)",
+    "noise_sigma": 0.5877866649021191,
+    "max_position_shift": 0.1,
+    "position_clipping": [
+      0,
+      0.99
+    ],
+    "yield_limit": 200000000000.0,
+    "slog_scale": 1000000000.0,
+    "tie_tolerance_pp": 0.01,
+    "bootstrap_resamples": 2000
+  },
+  "true_yield": {
+    "mean": 0.80163857850605,
+    "at_zero": 24,
+    "at_one": 87,
+    "max_difference_from_dense_grid": 4.3044545269266266e-06
+  },
+  "comparison": [
+    {
+      "condition": "A. No noise, nominal",
+      "method": "linear",
+      "successful": 500,
+      "failed": 0,
+      "mae": 19.734829166453636,
+      "rmse": 25.140287529619116,
+      "bias": -19.734829166453636,
+      "median_abs_error": 24.629830313535294
+    },
+    {
+      "condition": "A. No noise, nominal",
+      "method": "scheil",
+      "successful": 500,
+      "failed": 0,
+      "mae": 7.283063041541026e-15,
+      "rmse": 1.5471586244726193e-14,
+      "bias": -5.972999872483342e-15,
+      "median_abs_error": 0.0
+    },
+    {
+      "condition": "B. Noise, nominal",
+      "method": "linear",
+      "successful": 500,
+      "failed": 0,
+      "mae": 22.252998707388745,
+      "rmse": 28.903965602335752,
+      "bias": -20.322873023598994,
+      "median_abs_error": 22.701315564857836
+    },
+    {
+      "condition": "B. Noise, nominal",
+      "method": "scheil",
+      "successful": 500,
+      "failed": 0,
+      "mae": 7.603864922131991,
+      "rmse": 14.759045554547546,
+      "bias": -0.7477475264387861,
+      "median_abs_error": 2.735020287788714
+    },
+    {
+      "condition": "C. No noise, moved",
+      "method": "linear",
+      "successful": 500,
+      "failed": 0,
+      "mae": 14.970243778577688,
+      "rmse": 20.9857822645737,
+      "bias": -13.859995538406514,
+      "median_abs_error": 9.110787363622418
+    },
+    {
+      "condition": "C. No noise, moved",
+      "method": "scheil",
+      "successful": 500,
+      "failed": 0,
+      "mae": 4.3069284396515135,
+      "rmse": 10.101848302078245,
+      "bias": 3.683777957657167,
+      "median_abs_error": 0.825425020619136
+    },
+    {
+      "condition": "D. Noise, moved",
+      "method": "linear",
+      "successful": 500,
+      "failed": 0,
+      "mae": 18.77146405669152,
+      "rmse": 26.008714116243855,
+      "bias": -14.74580385177808,
+      "median_abs_error": 13.64970891598545
+    },
+    {
+      "condition": "D. Noise, moved",
+      "method": "scheil",
+      "successful": 500,
+      "failed": 0,
+      "mae": 8.431176279657404,
+      "rmse": 15.709402057172365,
+      "bias": 2.6852742017059774,
+      "median_abs_error": 3.1214154531635896
+    }
+  ],
+  "linear_vs_scheil": {
+    "A. No noise, nominal": {
+      "matched_crystals": 500,
+      "candidate_better": 389,
+      "reference_better": 0,
+      "ties": 111,
+      "mae_reduction": 19.73482916645363,
+      "mae_reduction_95": [
+        18.398729337876826,
+        21.06924293068907
+      ],
+      "relative_mae_reduction": 0.9999999999999997,
+      "relative_mae_reduction_95": [
+        0.9999999999999996,
+        0.9999999999999997
+      ]
+    },
+    "B. Noise, nominal": {
+      "matched_crystals": 500,
+      "candidate_better": 334,
+      "reference_better": 69,
+      "ties": 97,
+      "mae_reduction": 14.649133785256756,
+      "mae_reduction_95": [
+        13.037008678670315,
+        16.339815328641233
+      ],
+      "relative_mae_reduction": 0.6582993140781852,
+      "relative_mae_reduction_95": [
+        0.6117182750539287,
+        0.7049926700721246
+      ]
+    },
+    "C. No noise, moved": {
+      "matched_crystals": 500,
+      "candidate_better": 293,
+      "reference_better": 69,
+      "ties": 138,
+      "mae_reduction": 10.663315338926173,
+      "mae_reduction_95": [
+        9.051292404134614,
+        12.32254924043231
+      ],
+      "relative_mae_reduction": 0.7123007144469686,
+      "relative_mae_reduction_95": [
+        0.6451139667704409,
+        0.7713531061189367
+      ]
+    },
+    "D. Noise, moved": {
+      "matched_crystals": 500,
+      "candidate_better": 293,
+      "reference_better": 81,
+      "ties": 126,
+      "mae_reduction": 10.34028777703412,
+      "mae_reduction_95": [
+        8.60639784564596,
+        12.078132343649461
+      ],
+      "relative_mae_reduction": 0.5508514277738545,
+      "relative_mae_reduction_95": [
+        0.4810629241440352,
+        0.614613157793965
+      ]
+    }
+  },
+  "position_effect": {
+    "linear, no noise": {
+      "mae_change": -4.764585387875952,
+      "mae_change_95": [
+        -5.707484681713635,
+        -3.860705628502585
+      ],
+      "crystals_worse": 125,
+      "crystals_better": 249
+    },
+    "linear, noise": {
+      "mae_change": -3.4815346506972227,
+      "mae_change_95": [
+        -4.344303961314388,
+        -2.6737299613630383
+      ],
+      "crystals_worse": 140,
+      "crystals_better": 241
+    },
+    "scheil, no noise": {
+      "mae_change": 4.3069284396515055,
+      "mae_change_95": [
+        3.5320583568452286,
+        5.125474115205044
+      ],
+      "crystals_worse": 395,
+      "crystals_better": 0
+    },
+    "scheil, noise": {
+      "mae_change": 0.8273113575254126,
+      "mae_change_95": [
+        0.0104049796875995,
+        1.6552289514284018
+      ],
+      "crystals_worse": 217,
+      "crystals_better": 163
+    }
+  },
+  "multistart_check": [
+    {
+      "condition": "B. Noise, nominal",
+      "crystals_with_lower_cost": 4,
+      "max_yield_change": 2.2905510005000185e-05
+    },
+    {
+      "condition": "D. Noise, moved",
+      "crystals_with_lower_cost": 9,
+      "max_yield_change": 1.5447711223970373e-05
+    }
+  ],
+  "one_slice_moved": [
+    {
+      "moved_slice": 0.02,
+      "linear_mae": 19.75403722290936,
+      "linear_bias": -19.652243972620123,
+      "scheil_mae": 0.3082072254438425,
+      "scheil_bias": 0.12134478744526737
+    },
+    {
+      "moved_slice": 0.25,
+      "linear_mae": 19.91491057972977,
+      "linear_bias": -19.657204292277807,
+      "scheil_mae": 0.5855506473996889,
+      "scheil_bias": 0.02216729280570206
+    },
+    {
+      "moved_slice": 0.45,
+      "linear_mae": 19.96341489182139,
+      "linear_bias": -19.87564085606938,
+      "scheil_mae": 0.707744782907594,
+      "scheil_bias": -0.022245117127294798
+    },
+    {
+      "moved_slice": 0.99,
+      "linear_mae": 14.511066093549937,
+      "linear_bias": -13.829622540034359,
+      "scheil_mae": 3.5832481455145024,
+      "scheil_bias": 3.56990139241879
+    }
+  ]
+}
