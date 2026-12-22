@@ -58,7 +58,8 @@ def test_selection_skips_a_higher_scoring_constant_configuration():
     selected = selected_configuration(results)
 
     assert selected["alpha"] == 0.1
-    assert model_parameters(selected) == {"alpha": 0.1, "l1_ratio": 0.0, "class_weight": "balanced"}
+    expected = {"alpha": 0.1, "l1_ratio": 0.0, "class_weight": "balanced"}
+    assert model_parameters(selected) == expected
     assert model_parameters(results.iloc[0])["class_weight"] is None
 
 

@@ -1,0 +1,88 @@
+{
+  "selected_family": "logistic_regression",
+  "parameters": {
+    "alpha": 0.1,
+    "l1_ratio": 0.0,
+    "class_weight": "balanced"
+  },
+  "preprocessing": "training-fold feature filter, median imputation, StandardScaler",
+  "selection_rule": "highest eligible mean CV ROC AUC; keep logistic regression unless the leader's mean paired fold improvement exceeds one standard error of the paired fold differences (heuristic, not a significance test)",
+  "selection_evidence": {
+    "selected_family": "logistic_regression",
+    "leader_family": "hist_gradient_boosting",
+    "mean_difference": 0.06732931979412662,
+    "standard_error": 0.08410596779988325,
+    "n_folds": 5,
+    "reason": "leader improvement does not exceed one standard error; reference kept",
+    "cv_summary": [
+      {
+        "family": "logistic_regression",
+        "parameters": {
+          "alpha": 0.1,
+          "l1_ratio": 0.0,
+          "class_weight": "balanced"
+        },
+        "mean_auc": 0.590012132274037,
+        "std_auc": 0.12326708735942742,
+        "fold_1": 0.48484076433121015,
+        "fold_2": 0.47151162790697676,
+        "fold_3": 0.6325757575757576,
+        "fold_4": 0.7740112994350283,
+        "fold_5": 0.5871212121212122
+      },
+      {
+        "family": "random_forest",
+        "parameters": {
+          "max_depth": 8,
+          "min_samples_leaf": 1,
+          "max_features": 0.2,
+          "class_weight": "balanced"
+        },
+        "mean_auc": 0.605074368179357,
+        "std_auc": 0.12777757870135786,
+        "fold_1": 0.5745222929936306,
+        "fold_2": 0.4982558139534884,
+        "fold_3": 0.5833333333333334,
+        "fold_4": 0.543502824858757,
+        "fold_5": 0.8257575757575757
+      },
+      {
+        "family": "hist_gradient_boosting",
+        "parameters": {
+          "learning_rate": 0.1,
+          "max_iter": 100,
+          "max_leaf_nodes": 31,
+          "min_samples_leaf": 20,
+          "l2_regularization": 0.0,
+          "class_weight": null
+        },
+        "mean_auc": 0.6573414520681636,
+        "std_auc": 0.10956760487628103,
+        "fold_1": 0.6030573248407644,
+        "fold_2": 0.6581395348837209,
+        "fold_3": 0.6458333333333333,
+        "fold_4": 0.5435028248587571,
+        "fold_5": 0.8361742424242424
+      },
+      {
+        "family": "rbf_svm",
+        "parameters": {
+          "k_features": 10,
+          "C": 10.0,
+          "gamma": 0.001,
+          "class_weight": "balanced",
+          "clip_value": 5.0
+        },
+        "mean_auc": 0.6565607508393247,
+        "std_auc": 0.1592525878126722,
+        "fold_1": 0.5141401273885351,
+        "fold_2": 0.5604651162790698,
+        "fold_3": 0.5482954545454545,
+        "fold_4": 0.8237288135593221,
+        "fold_5": 0.8361742424242424
+      }
+    ]
+  },
+  "decided_before_task3_test_scores": true,
+  "limitations": "five dependent, expanding chronological folds with 5 to 25 validation fails each; standard error from five folds is itself very uncertain"
+}

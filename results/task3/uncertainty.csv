@@ -1,0 +1,24 @@
+model,metric,policy,estimate,lower_95,upper_95,method,share_of_replicates_above_0
+logistic_regression,test_roc_auc,,0.5285220397579948,0.4209939498703544,0.635957216940363,"stratified bootstrap, 2000 replicates",
+logistic_regression,fail_recall,validation_min_ber,0.07692307692307693,0.009455391003712746,0.25130291669537386,"Clopper-Pearson exact, 2/26",
+logistic_regression,false_positive_rate,validation_min_ber,0.12808988764044943,0.0984764053861673,0.16275180036169903,"Clopper-Pearson exact, 57/445",
+logistic_regression,fail_recall,validation_fpr_5pct,0.0,0.0,0.13227460449775408,"Clopper-Pearson exact, 0/26",
+logistic_regression,false_positive_rate,validation_fpr_5pct,0.0044943820224719105,0.0005447547036942396,0.01614022412835634,"Clopper-Pearson exact, 2/445",
+random_forest,test_roc_auc,,0.6099394987035437,0.5199632670700086,0.695434312878133,"stratified bootstrap, 2000 replicates",
+random_forest,test_auc_minus_logistic_regression,,0.08141745894554886,-0.034576490924805615,0.19309636992221255,"paired stratified bootstrap, 2000 replicates",0.921
+random_forest,fail_recall,validation_min_ber,0.0,0.0,0.13227460449775408,"Clopper-Pearson exact, 0/26",
+random_forest,false_positive_rate,validation_min_ber,0.011235955056179775,0.003658071453020002,0.026024992987896393,"Clopper-Pearson exact, 5/445",
+random_forest,fail_recall,validation_fpr_5pct,0.0,0.0,0.13227460449775408,"Clopper-Pearson exact, 0/26",
+random_forest,false_positive_rate,validation_fpr_5pct,0.0044943820224719105,0.0005447547036942396,0.01614022412835634,"Clopper-Pearson exact, 2/445",
+hist_gradient_boosting,test_roc_auc,,0.5743301642178047,0.47223206568712195,0.678344857389801,"stratified bootstrap, 2000 replicates",
+hist_gradient_boosting,test_auc_minus_logistic_regression,,0.04580812445980986,-0.07641745894554891,0.17062878133102843,"paired stratified bootstrap, 2000 replicates",0.7655
+hist_gradient_boosting,fail_recall,validation_min_ber,0.0,0.0,0.13227460449775408,"Clopper-Pearson exact, 0/26",
+hist_gradient_boosting,false_positive_rate,validation_min_ber,0.02696629213483146,0.014009827114074534,0.04663058532145439,"Clopper-Pearson exact, 12/445",
+hist_gradient_boosting,fail_recall,validation_fpr_5pct,0.0,0.0,0.13227460449775408,"Clopper-Pearson exact, 0/26",
+hist_gradient_boosting,false_positive_rate,validation_fpr_5pct,0.0022471910112359553,5.6892332096384e-05,0.01245642189972933,"Clopper-Pearson exact, 1/445",
+rbf_svm,test_roc_auc,,0.6579083837510803,0.5388872082973206,0.7670872947277442,"stratified bootstrap, 2000 replicates",
+rbf_svm,test_auc_minus_logistic_regression,,0.12938634399308546,-0.007350907519446979,0.26797320656871204,"paired stratified bootstrap, 2000 replicates",0.9705
+rbf_svm,fail_recall,validation_min_ber,0.19230769230769232,0.0655481087367825,0.3935055279393219,"Clopper-Pearson exact, 5/26",
+rbf_svm,false_positive_rate,validation_min_ber,0.09438202247191012,0.06887038839351263,0.1254338285529709,"Clopper-Pearson exact, 42/445",
+rbf_svm,fail_recall,validation_fpr_5pct,0.0,0.0,0.13227460449775408,"Clopper-Pearson exact, 0/26",
+rbf_svm,false_positive_rate,validation_fpr_5pct,0.008988764044943821,0.002454411611131708,0.0228538320945145,"Clopper-Pearson exact, 4/445",

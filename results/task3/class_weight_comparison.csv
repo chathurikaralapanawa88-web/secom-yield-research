@@ -1,0 +1,9 @@
+family,class_weight,best_mean_auc,median_mean_auc,configs,source
+logistic_regression,unweighted,0.5844538086274879,,,Task 2 grid
+logistic_regression,balanced,0.590012132274037,,,Task 2 grid
+hist_gradient_boosting,balanced,0.6265707718584863,0.5913996636975998,16.0,Task 3 grid
+hist_gradient_boosting,unweighted,0.6573414520681636,0.5913170767392637,16.0,Task 3 grid
+random_forest,balanced,0.605074368179357,0.5851255723533357,8.0,Task 3 grid
+random_forest,unweighted,0.5298982962215188,0.49249281393910943,8.0,Task 3 grid
+rbf_svm,balanced,0.6565607508393247,0.502022173891642,24.0,Task 3 grid incl. follow-up
+rbf_svm,unweighted,0.5925254802366398,0.5162380913607731,24.0,Task 3 grid incl. follow-up

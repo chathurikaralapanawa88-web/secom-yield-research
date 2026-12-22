@@ -52,7 +52,7 @@ def read_labels(path: Path) -> pd.DataFrame:
 
 
 def join_by_position(features: pd.DataFrame, labels: pd.DataFrame) -> pd.DataFrame:
-
+    # The files share no key, so row i of each file is taken to be the same run.
     if len(features) != len(labels):
         raise ValueError(
             f"Row count mismatch: {len(features)} feature rows, "
@@ -82,10 +82,8 @@ def load_secom(raw_dir: Path = RAW_DIR) -> pd.DataFrame:
     labels = read_labels(raw_dir / "secom_labels.data")
     return sort_chronologically(join_by_position(features, labels))
 
-def split_features_target(
-    df: pd.DataFrame,
-) -> tuple[pd.DataFrame, pd.Series]:
+
+def split_features_target(df: pd.DataFrame) -> tuple[pd.DataFrame, pd.Series]:
     X = df[feature_columns(df)].copy()
     y = df["y"].copy()
-
     return X, y

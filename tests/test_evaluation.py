@@ -1,16 +1,20 @@
 import math
 
 import numpy as np
+import pandas as pd
 import pytest
 from sklearn.metrics import roc_auc_score, roc_curve
 
 from yieldpred.evaluation import (
     binary_metrics,
     candidate_thresholds,
+    choose_model_by_cv,
     clopper_pearson,
     evaluate_scores,
     majority_baseline,
     minimum_ber_threshold,
+    paired_bootstrap_auc,
+    paired_fold_difference,
     percentile_interval,
     predict_at_threshold,
     stratified_bootstrap,
@@ -115,7 +119,13 @@ def test_minimum_ber_threshold_finds_the_best_cut():
     )
 
     assert threshold == 0.4
-    assert evaluate_scores(y_true, scores, threshold)["balanced_error_rate"] == pytest.approx(best)
+    chosen = evaluate_scores(y_true, scores, threshold)
+    assert chosen["balanced_error_rate"] == pytest.approx(best)
+
+
+def test_minimum_ber_ties_prefer_the_higher_threshold():
+    # Thresholds 0.2 and 0.4 both give BER 0.25; 0.4 raises fewer false alarms.
+    assert minimum_ber_threshold([0, 1, 0, 1], [0.1, 0.2, 0.3, 0.4]) == 0.4
 
 
 def test_threshold_selection_needs_both_classes():
@@ -152,3 +162,69 @@ def test_stratified_bootstrap_keeps_class_counts_and_is_reproducible():
     assert np.isin(first["fail_recall"] * 6, np.arange(7)).all()
     lower, upper = percentile_interval(first["roc_auc"])
     assert lower <= roc_auc_score(y_true, scores) <= upper
+
+
+def test_paired_fold_difference_uses_fold_pairs():
+    result = paired_fold_difference([0.6, 0.7, 0.8], [0.5, 0.5, 0.5])
+    assert result["mean_difference"] == pytest.approx(0.2)
+    assert result["standard_error"] == pytest.approx(0.1 / math.sqrt(3))
+    with pytest.raises(ValueError):
+        paired_fold_difference([0.6], [0.5])
+
+
+def _cv_summary(candidate_folds):
+    reference_folds = [0.50, 0.55, 0.60, 0.65, 0.70]
+    rows = []
+    for family, folds in [
+        ("logistic_regression", reference_folds),
+        ("random_forest", candidate_folds),
+    ]:
+        rows.append({
+            "family": family,
+            "mean_auc": float(np.mean(folds)),
+            **{f"fold_{i}": value for i, value in enumerate(folds, 1)},
+        })
+    return pd.DataFrame(rows)
+
+
+def test_model_choice_keeps_leader_with_consistent_improvement():
+    choice = choose_model_by_cv(_cv_summary([0.60, 0.66, 0.70, 0.74, 0.81]))
+    assert choice["leader_family"] == "random_forest"
+    assert choice["selected_family"] == "random_forest"
+
+
+def test_model_choice_keeps_reference_when_gain_is_within_one_standard_error():
+    choice = choose_model_by_cv(_cv_summary([0.30, 0.80, 0.40, 0.90, 0.70]))
+    assert choice["leader_family"] == "random_forest"
+    assert choice["mean_difference"] <= choice["standard_error"]
+    assert choice["selected_family"] == "logistic_regression"
+
+
+def test_model_choice_when_reference_leads():
+    choice = choose_model_by_cv(_cv_summary([0.4] * 5))
+    assert choice["selected_family"] == "logistic_regression"
+
+
+def test_paired_bootstrap_scores_models_on_identical_resamples():
+    rng = np.random.default_rng(0)
+    y_true = np.r_[np.zeros(80, int), np.ones(8, int)]
+    good = np.r_[rng.normal(0, 1, 80), rng.normal(2, 1, 8)]
+    scores = {"reference": good, "copy": good.copy(), "reversed": -good}
+
+    boot = paired_bootstrap_auc(y_true, scores, n_resamples=300, seed=1)
+
+    assert len(boot) == 300
+    np.testing.assert_allclose(boot["reference"], boot["copy"])
+    np.testing.assert_allclose(boot["reference"] + boot["reversed"], 1.0)
+    assert boot.equals(paired_bootstrap_auc(y_true, scores, n_resamples=300, seed=1))
+
+
+def test_both_bootstraps_draw_the_same_stratified_resamples():
+    rng = np.random.default_rng(0)
+    y_true = np.r_[np.zeros(50, int), np.ones(5, int)]
+    scores = np.r_[rng.normal(0, 1, 50), rng.normal(1, 1, 5)]
+
+    single = stratified_bootstrap(y_true, scores, threshold=0.5, n_resamples=100, seed=4)
+    paired = paired_bootstrap_auc(y_true, {"model": scores}, n_resamples=100, seed=4)
+
+    np.testing.assert_array_equal(single["roc_auc"], paired["model"])

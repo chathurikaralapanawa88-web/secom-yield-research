@@ -1,0 +1,5 @@
+family,stage,parameters,mean_auc,std_auc,constant_folds,fold_1,fold_2,fold_3,fold_4,fold_5
+logistic_regression,task2_selected,"{""alpha"": 0.1, ""l1_ratio"": 0.0, ""class_weight"": ""balanced""}",0.590012132274037,0.12326708735942742,0,0.48484076433121015,0.47151162790697676,0.6325757575757576,0.7740112994350283,0.5871212121212122
+random_forest,primary,"{""max_depth"": 8, ""min_samples_leaf"": 1, ""max_features"": 0.2, ""class_weight"": ""balanced""}",0.605074368179357,0.12777757870135786,0,0.5745222929936306,0.4982558139534884,0.5833333333333334,0.543502824858757,0.8257575757575757
+hist_gradient_boosting,primary,"{""learning_rate"": 0.1, ""max_iter"": 100, ""max_leaf_nodes"": 31, ""min_samples_leaf"": 20, ""l2_regularization"": 0.0, ""class_weight"": null}",0.6573414520681636,0.10956760487628103,0,0.6030573248407644,0.6581395348837209,0.6458333333333333,0.5435028248587571,0.8361742424242424
+rbf_svm,svm_follow_up,"{""k_features"": 10, ""C"": 10.0, ""gamma"": 0.001, ""class_weight"": ""balanced"", ""clip_value"": 5.0}",0.6565607508393247,0.1592525878126722,0,0.5141401273885351,0.5604651162790698,0.5482954545454545,0.8237288135593221,0.8361742424242424
