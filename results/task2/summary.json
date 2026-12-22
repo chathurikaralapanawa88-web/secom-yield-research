@@ -1,0 +1,242 @@
+{
+  "split": {
+    "train_fraction": 0.7,
+    "train_runs": 1096,
+    "test_runs": 471,
+    "train_fails": 78,
+    "test_fails": 26,
+    "train_fail_rate": 0.07116788321167883,
+    "test_fail_rate": 0.055201698513800426,
+    "train_last_timestamp": "2008-09-26 02:26:00",
+    "test_first_timestamp": "2008-09-26 03:12:00",
+    "shared_run_ids": 0
+  },
+  "preprocessing": {
+    "training_missing_values": 31831,
+    "features_before_filter": 590,
+    "features_removed": 122,
+    "features_kept": 468,
+    "missing_after_filter": 31200,
+    "missing_after_imputation": 0,
+    "max_abs_scaled_mean": 1.6872148447223183e-13,
+    "scaled_std_range": [
+      0.9999999999999997,
+      1.0000000000000002
+    ]
+  },
+  "selection": {
+    "configurations": 20,
+    "fits": 100,
+    "eligible": 17,
+    "rejected": 3,
+    "rule": "exclude any configuration with constant validation scores in any fold; then highest mean validation ROC AUC",
+    "selected": {
+      "alpha": 0.1,
+      "l1_ratio": 0.0,
+      "class_weight": "balanced",
+      "penalty": "L2",
+      "mean_validation_auc": 0.590012132274037,
+      "std_validation_auc": 0.12326708735942742,
+      "constant_folds": 0,
+      "fold_auc": [
+        0.48484076433121015,
+        0.47151162790697676,
+        0.6325757575757576,
+        0.7740112994350283,
+        0.5871212121212122
+      ]
+    }
+  },
+  "thresholds": {
+    "default_0.5": 0.5,
+    "validation_min_ber": 9.289723810672232e-07,
+    "validation_fpr_5pct": 0.9999186076045514,
+    "retrospective_test_fpr_5pct": 0.005135708725236699
+  },
+  "threshold_rule": "flag a run as fail when score >= threshold",
+  "auc": {
+    "training AUC (in-sample, final model)": 1.0,
+    "mean validation AUC (5 folds)": 0.59,
+    "pooled out-of-fold AUC": 0.5901,
+    "test AUC": 0.5285
+  },
+  "test_results": [
+    {
+      "model": "Always pass",
+      "threshold_method": "Predicts pass for every run",
+      "threshold": null,
+      "tn": 445,
+      "fp": 0,
+      "fn": 26,
+      "tp": 0,
+      "accuracy": 0.9447983014861996,
+      "fail_recall": 0.0,
+      "false_positive_rate": 0.0,
+      "false_negative_rate": 1.0,
+      "balanced_error_rate": 0.5,
+      "roc_auc": 0.5,
+      "precision": null,
+      "failures_detected": 0,
+      "failures_missed": 26,
+      "test_fails": 26
+    },
+    {
+      "model": "Logistic regression",
+      "threshold_method": "Default threshold 0.5 (reference)",
+      "threshold": 0.5,
+      "tn": 437,
+      "fp": 8,
+      "fn": 26,
+      "tp": 0,
+      "accuracy": 0.9278131634819533,
+      "fail_recall": 0.0,
+      "false_positive_rate": 0.017977528089887642,
+      "false_negative_rate": 1.0,
+      "balanced_error_rate": 0.5089887640449439,
+      "roc_auc": 0.5285220397579948,
+      "precision": 0.0,
+      "failures_detected": 0,
+      "failures_missed": 26,
+      "test_fails": 26
+    },
+    {
+      "model": "Logistic regression",
+      "threshold_method": "Validation-selected minimum BER",
+      "threshold": 9.289723810672232e-07,
+      "tn": 388,
+      "fp": 57,
+      "fn": 24,
+      "tp": 2,
+      "accuracy": 0.8280254777070064,
+      "fail_recall": 0.07692307692307693,
+      "false_positive_rate": 0.12808988764044943,
+      "false_negative_rate": 0.9230769230769231,
+      "balanced_error_rate": 0.5255834053586863,
+      "roc_auc": 0.5285220397579948,
+      "precision": 0.03389830508474576,
+      "failures_detected": 2,
+      "failures_missed": 24,
+      "test_fails": 26
+    },
+    {
+      "model": "Logistic regression",
+      "threshold_method": "Validation-selected FPR <= 5%",
+      "threshold": 0.9999186076045514,
+      "tn": 443,
+      "fp": 2,
+      "fn": 26,
+      "tp": 0,
+      "accuracy": 0.940552016985138,
+      "fail_recall": 0.0,
+      "false_positive_rate": 0.0044943820224719105,
+      "false_negative_rate": 1.0,
+      "balanced_error_rate": 0.5022471910112359,
+      "roc_auc": 0.5285220397579948,
+      "precision": 0.0,
+      "failures_detected": 0,
+      "failures_missed": 26,
+      "test_fails": 26
+    },
+    {
+      "model": "Logistic regression",
+      "threshold_method": "Retrospective test FPR <= 5% (diagnostic only)",
+      "threshold": 0.005135708725236699,
+      "tn": 423,
+      "fp": 22,
+      "fn": 26,
+      "tp": 0,
+      "accuracy": 0.8980891719745223,
+      "fail_recall": 0.0,
+      "false_positive_rate": 0.04943820224719101,
+      "false_negative_rate": 1.0,
+      "balanced_error_rate": 0.5247191011235955,
+      "roc_auc": 0.5285220397579948,
+      "precision": 0.0,
+      "failures_detected": 0,
+      "failures_missed": 26,
+      "test_fails": 26
+    }
+  ],
+  "uncertainty": [
+    {
+      "metric": "roc_auc",
+      "threshold_method": "Validation-selected minimum BER",
+      "estimate": 0.5285220397579948,
+      "lower_95": 0.4209939498703544,
+      "upper_95": 0.635957216940363,
+      "method": "stratified bootstrap, 2000 replicates, percentile"
+    },
+    {
+      "metric": "balanced_error_rate",
+      "threshold_method": "Validation-selected minimum BER",
+      "estimate": 0.5255834053586863,
+      "lower_95": 0.46448898012100265,
+      "upper_95": 0.5719101123595506,
+      "method": "stratified bootstrap, 2000 replicates, percentile"
+    },
+    {
+      "metric": "fail_recall",
+      "threshold_method": "Default threshold 0.5 (reference)",
+      "estimate": 0.0,
+      "lower_95": 0.0,
+      "upper_95": 0.13227460449775408,
+      "method": "Clopper-Pearson exact, 0/26"
+    },
+    {
+      "metric": "false_positive_rate",
+      "threshold_method": "Default threshold 0.5 (reference)",
+      "estimate": 0.017977528089887642,
+      "lower_95": 0.0077925744547329085,
+      "upper_95": 0.03511443649574739,
+      "method": "Clopper-Pearson exact, 8/445"
+    },
+    {
+      "metric": "fail_recall",
+      "threshold_method": "Validation-selected minimum BER",
+      "estimate": 0.07692307692307693,
+      "lower_95": 0.009455391003712746,
+      "upper_95": 0.25130291669537386,
+      "method": "Clopper-Pearson exact, 2/26"
+    },
+    {
+      "metric": "false_positive_rate",
+      "threshold_method": "Validation-selected minimum BER",
+      "estimate": 0.12808988764044943,
+      "lower_95": 0.0984764053861673,
+      "upper_95": 0.16275180036169903,
+      "method": "Clopper-Pearson exact, 57/445"
+    },
+    {
+      "metric": "fail_recall",
+      "threshold_method": "Validation-selected FPR <= 5%",
+      "estimate": 0.0,
+      "lower_95": 0.0,
+      "upper_95": 0.13227460449775408,
+      "method": "Clopper-Pearson exact, 0/26"
+    },
+    {
+      "metric": "false_positive_rate",
+      "threshold_method": "Validation-selected FPR <= 5%",
+      "estimate": 0.0044943820224719105,
+      "lower_95": 0.0005447547036942396,
+      "upper_95": 0.01614022412835634,
+      "method": "Clopper-Pearson exact, 2/445"
+    },
+    {
+      "metric": "fail_recall",
+      "threshold_method": "Retrospective test FPR <= 5% (diagnostic only)",
+      "estimate": 0.0,
+      "lower_95": 0.0,
+      "upper_95": 0.13227460449775408,
+      "method": "Clopper-Pearson exact, 0/26"
+    },
+    {
+      "metric": "false_positive_rate",
+      "threshold_method": "Retrospective test FPR <= 5% (diagnostic only)",
+      "estimate": 0.04943820224719101,
+      "lower_95": 0.031238461789370123,
+      "upper_95": 0.07389584098649711,
+      "method": "Clopper-Pearson exact, 22/445"
+    }
+  ]
+}

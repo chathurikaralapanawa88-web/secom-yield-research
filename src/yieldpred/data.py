@@ -81,3 +81,11 @@ def load_secom(raw_dir: Path = RAW_DIR) -> pd.DataFrame:
     features = read_features(raw_dir / "secom.data")
     labels = read_labels(raw_dir / "secom_labels.data")
     return sort_chronologically(join_by_position(features, labels))
+
+def split_features_target(
+    df: pd.DataFrame,
+) -> tuple[pd.DataFrame, pd.Series]:
+    X = df[feature_columns(df)].copy()
+    y = df["y"].copy()
+
+    return X, y

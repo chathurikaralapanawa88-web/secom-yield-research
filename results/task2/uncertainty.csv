@@ -1,0 +1,11 @@
+metric,threshold_method,estimate,lower_95,upper_95,method
+roc_auc,Validation-selected minimum BER,0.5285220397579948,0.4209939498703544,0.635957216940363,"stratified bootstrap, 2000 replicates, percentile"
+balanced_error_rate,Validation-selected minimum BER,0.5255834053586863,0.46448898012100265,0.5719101123595506,"stratified bootstrap, 2000 replicates, percentile"
+fail_recall,Default threshold 0.5 (reference),0.0,0.0,0.13227460449775408,"Clopper-Pearson exact, 0/26"
+false_positive_rate,Default threshold 0.5 (reference),0.017977528089887642,0.0077925744547329085,0.03511443649574739,"Clopper-Pearson exact, 8/445"
+fail_recall,Validation-selected minimum BER,0.07692307692307693,0.009455391003712746,0.25130291669537386,"Clopper-Pearson exact, 2/26"
+false_positive_rate,Validation-selected minimum BER,0.12808988764044943,0.0984764053861673,0.16275180036169903,"Clopper-Pearson exact, 57/445"
+fail_recall,Validation-selected FPR <= 5%,0.0,0.0,0.13227460449775408,"Clopper-Pearson exact, 0/26"
+false_positive_rate,Validation-selected FPR <= 5%,0.0044943820224719105,0.0005447547036942396,0.01614022412835634,"Clopper-Pearson exact, 2/445"
+fail_recall,Retrospective test FPR <= 5% (diagnostic only),0.0,0.0,0.13227460449775408,"Clopper-Pearson exact, 0/26"
+false_positive_rate,Retrospective test FPR <= 5% (diagnostic only),0.04943820224719101,0.031238461789370123,0.07389584098649711,"Clopper-Pearson exact, 22/445"
