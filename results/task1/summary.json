@@ -1,0 +1,36 @@
+{
+  "dataset": {
+    "n_runs": 1567,
+    "n_features": 590,
+    "n_pass": 1463,
+    "n_fail": 104,
+    "pct_pass": 93.36311423101468,
+    "pct_fail": 6.636885768985322,
+    "pass_to_fail_ratio": 14.067307692307692,
+    "first_timestamp": "2008-07-19T11:55:00",
+    "last_timestamp": "2008-10-17T06:07:00",
+    "duration_days": 89.75833333333334,
+    "n_missing_values": 41951,
+    "pct_missing_values": 4.537548808583821,
+    "n_columns_with_missing": 538,
+    "n_columns_over_50pct_missing": 28,
+    "n_columns_all_missing": 0,
+    "n_constant_columns": 116,
+    "n_constant_zero_columns": 112,
+    "n_shared_timestamps": 32,
+    "n_runs_with_shared_timestamp": 65
+  },
+  "file_in_chronological_order": true,
+  "constant_column_definition": "exactly one distinct non-missing value",
+  "majority_baseline_all_runs": {
+    "tn": 1463,
+    "fp": 0,
+    "fn": 104,
+    "tp": 0,
+    "accuracy": 0.9336311423101468,
+    "fail_recall": 0.0,
+    "false_positive_rate": 0.0,
+    "false_negative_rate": 1.0,
+    "balanced_error_rate": 0.5
+  }
+}
