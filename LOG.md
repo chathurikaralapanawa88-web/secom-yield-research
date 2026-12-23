@@ -71,3 +71,8 @@
 ## [2026-12-22 18:09:03 -06:00] — Task 6 completed
 - Confirmed 117 passing tests and identical outputs across clean runs.
 - Next: draft Task 7 write-up and talk slides.
+
+## [2026-12-23 02:22:15 -06:00] — Task 7
+ - completed notebook and readme file
+ - create a presentation
+ 

@@ -7,7 +7,6 @@ __pycache__/
 .mypy_cache/
 .ruff_cache/
 *.py[cod]
-/AI Researcher Task.docx
 ~$*
 *.tmp
 *.temp
