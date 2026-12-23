@@ -1,0 +1,21 @@
+seed,model,mae
+0,pretrained only,16.773901590096997
+0,pretrained + fine-tuned,21.883384795470693
+0,scratch network,22.736066193862417
+0,"scratch network, 500 epochs",20.79897052197025
+1,pretrained only,16.790641256558942
+1,pretrained + fine-tuned,21.81575378922985
+1,scratch network,22.242654325051763
+1,"scratch network, 500 epochs",20.505862297101476
+2,pretrained only,16.664349445092725
+2,pretrained + fine-tuned,21.602153392119863
+2,scratch network,21.937425793691137
+2,"scratch network, 500 epochs",20.59392994789646
+3,pretrained only,16.732091613996076
+3,pretrained + fine-tuned,21.778871925158956
+3,scratch network,22.336343587918737
+3,"scratch network, 500 epochs",20.96939987091587
+4,pretrained only,16.732751735436963
+4,pretrained + fine-tuned,21.68009436277912
+4,scratch network,21.90331792978809
+4,"scratch network, 500 epochs",20.819779099507787

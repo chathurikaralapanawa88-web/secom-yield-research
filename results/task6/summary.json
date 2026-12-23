@@ -1,0 +1,592 @@
+{
+  "settings": {
+    "realistic_seed": 6,
+    "network_seed": 0,
+    "budgets": {
+      "pretrain": [
+        2000,
+        0.01
+      ],
+      "fine_tune": [
+        500,
+        0.001
+      ],
+      "scratch": [
+        2000,
+        0.01
+      ]
+    },
+    "input_scale": 100000000000.0,
+    "kernel_bandwidth": 0.15,
+    "default_value": 116486985231.85721,
+    "train_crystals": 60,
+    "test_crystals": 20,
+    "train_defaulted": 48,
+    "test_defaulted": 16,
+    "bootstrap_resamples": 2000
+  },
+  "comparison": [
+    {
+      "model": "median baseline",
+      "mae": 20.583677629543452,
+      "rmse": 29.8728160662399,
+      "bias": 9.456763922974615,
+      "median_abs_error": 10.88015195443083,
+      "mae_reduction_vs_baseline": 0.0,
+      "reduction_95_low": 0.0,
+      "reduction_95_high": 0.0,
+      "clipped": 0
+    },
+    {
+      "model": "ridge",
+      "mae": 21.834706968291886,
+      "rmse": 26.356777427545424,
+      "bias": -4.17004795730613,
+      "median_abs_error": 18.68081747873989,
+      "mae_reduction_vs_baseline": -1.2510293387484424,
+      "reduction_95_low": -6.94956086352128,
+      "reduction_95_high": 5.530495086191968,
+      "clipped": 0
+    },
+    {
+      "model": "pretrained only",
+      "mae": 16.773901590096997,
+      "rmse": 26.654024961603042,
+      "bias": 7.546017142992343,
+      "median_abs_error": 10.672845046663937,
+      "mae_reduction_vs_baseline": 3.80977603944645,
+      "reduction_95_low": 0.43943924767684317,
+      "reduction_95_high": 8.477731746315879,
+      "clipped": 0
+    },
+    {
+      "model": "pretrained + fine-tuned",
+      "mae": 21.883384795470693,
+      "rmse": 26.432893477987733,
+      "bias": -4.240857538718853,
+      "median_abs_error": 19.772645211011014,
+      "mae_reduction_vs_baseline": -1.2997071659272446,
+      "reduction_95_low": -6.900040128005759,
+      "reduction_95_high": 5.569903239552638,
+      "clipped": 0
+    },
+    {
+      "model": "scratch network",
+      "mae": 22.736066193862417,
+      "rmse": 27.230909211013195,
+      "bias": -5.586123046416913,
+      "median_abs_error": 21.92088430110359,
+      "mae_reduction_vs_baseline": -2.152388564318968,
+      "reduction_95_low": -8.279548780329039,
+      "reduction_95_high": 5.7972841393071235,
+      "clipped": 0
+    },
+    {
+      "model": "physics only",
+      "mae": 16.62645673921965,
+      "rmse": 26.778513891444696,
+      "bias": 8.065270051391519,
+      "median_abs_error": 10.449987698006979,
+      "mae_reduction_vs_baseline": 3.9572208903237938,
+      "reduction_95_low": 0.5567988283923166,
+      "reduction_95_high": 8.641833017259868,
+      "clipped": 0
+    },
+    {
+      "model": "hybrid",
+      "mae": 20.50903088748282,
+      "rmse": 25.898589674164793,
+      "bias": -4.30921255863994,
+      "median_abs_error": 18.007299185144547,
+      "mae_reduction_vs_baseline": 0.0746467420606228,
+      "reduction_95_low": -6.141476065890586,
+      "reduction_95_high": 7.842961356119685,
+      "clipped": 0
+    }
+  ],
+  "paired": [
+    {
+      "reference": "median baseline",
+      "candidate": "ridge",
+      "mae_reduction": -1.2510293387484424,
+      "mae_reduction_95": [
+        -6.94956086352128,
+        5.530495086191968
+      ],
+      "candidate_better": 7,
+      "reference_better": 13,
+      "ties": 0
+    },
+    {
+      "reference": "median baseline",
+      "candidate": "pretrained + fine-tuned",
+      "mae_reduction": -1.2997071659272446,
+      "mae_reduction_95": [
+        -6.900040128005759,
+        5.569903239552638
+      ],
+      "candidate_better": 8,
+      "reference_better": 12,
+      "ties": 0
+    },
+    {
+      "reference": "median baseline",
+      "candidate": "hybrid",
+      "mae_reduction": 0.0746467420606228,
+      "mae_reduction_95": [
+        -6.141476065890586,
+        7.842961356119685
+      ],
+      "candidate_better": 7,
+      "reference_better": 13,
+      "ties": 0
+    },
+    {
+      "reference": "scratch network",
+      "candidate": "pretrained + fine-tuned",
+      "mae_reduction": 0.8526813983917236,
+      "mae_reduction_95": [
+        -2.387007772922516,
+        4.2795513570308685
+      ],
+      "candidate_better": 15,
+      "reference_better": 5,
+      "ties": 0
+    },
+    {
+      "reference": "physics only",
+      "candidate": "hybrid",
+      "mae_reduction": -3.8825741482631697,
+      "mae_reduction_95": [
+        -8.680453954404891,
+        1.1797542663404734
+      ],
+      "candidate_better": 7,
+      "reference_better": 13,
+      "ties": 0
+    },
+    {
+      "reference": "pretrained only",
+      "candidate": "pretrained + fine-tuned",
+      "mae_reduction": -5.109483205373696,
+      "mae_reduction_95": [
+        -9.568533220669995,
+        0.03230710684361616
+      ],
+      "candidate_better": 6,
+      "reference_better": 14,
+      "ties": 0
+    }
+  ],
+  "subgroups": [
+    {
+      "model": "median baseline",
+      "subgroup": "defaulted",
+      "crystals": 16,
+      "mae": 18.645302540734903,
+      "rmse": 28.36386158095871,
+      "bias": 5.47866737485641,
+      "median_abs_error": 10.88015195443083
+    },
+    {
+      "model": "median baseline",
+      "subgroup": "measured",
+      "crystals": 4,
+      "mae": 28.337177984777593,
+      "rmse": 35.26884068837337,
+      "bias": 25.36915011544743,
+      "median_abs_error": 28.82663897452018
+    },
+    {
+      "model": "ridge",
+      "subgroup": "defaulted",
+      "crystals": 16,
+      "mae": 23.241538165959156,
+      "rmse": 28.319223437090002,
+      "bias": -5.242668070778318,
+      "median_abs_error": 21.449324161776822
+    },
+    {
+      "model": "ridge",
+      "subgroup": "measured",
+      "crystals": 4,
+      "mae": 16.20738217762281,
+      "rmse": 16.2937079115384,
+      "bias": 0.12043249658263022,
+      "median_abs_error": 16.08694968104018
+    },
+    {
+      "model": "pretrained only",
+      "subgroup": "defaulted",
+      "crystals": 16,
+      "mae": 17.77197266636074,
+      "rmse": 28.9068540014964,
+      "bias": 7.817503481570004,
+      "median_abs_error": 10.672845046663937
+    },
+    {
+      "model": "pretrained only",
+      "subgroup": "measured",
+      "crystals": 4,
+      "mae": 12.781617285042,
+      "rmse": 14.483107408753018,
+      "bias": 6.460071788681713,
+      "median_abs_error": 11.872568423056192
+    },
+    {
+      "model": "pretrained + fine-tuned",
+      "subgroup": "defaulted",
+      "crystals": 16,
+      "mae": 23.58528489028148,
+      "rmse": 28.426181422026918,
+      "bias": -5.792662829694035,
+      "median_abs_error": 21.999318920692538
+    },
+    {
+      "model": "pretrained + fine-tuned",
+      "subgroup": "measured",
+      "crystals": 4,
+      "mae": 15.075784416227531,
+      "rmse": 16.164718591465757,
+      "bias": 1.9663636251818808,
+      "median_abs_error": 14.622781659766451
+    },
+    {
+      "model": "scratch network",
+      "subgroup": "defaulted",
+      "crystals": 16,
+      "mae": 24.13423249279193,
+      "rmse": 28.618085336269434,
+      "bias": -6.67097899371076,
+      "median_abs_error": 22.848680166001905
+    },
+    {
+      "model": "scratch network",
+      "subgroup": "measured",
+      "crystals": 4,
+      "mae": 17.143400998144344,
+      "rmse": 20.775775533929377,
+      "bias": -1.2466992572415192,
+      "median_abs_error": 18.39010025538586
+    },
+    {
+      "model": "physics only",
+      "subgroup": "defaulted",
+      "crystals": 16,
+      "mae": 17.63660264734208,
+      "rmse": 29.057967129454237,
+      "bias": 8.358983557644653,
+      "median_abs_error": 10.449987698006979
+    },
+    {
+      "model": "physics only",
+      "subgroup": "measured",
+      "crystals": 4,
+      "mae": 12.585873106729943,
+      "rmse": 14.42158855278124,
+      "bias": 6.890416026378974,
+      "median_abs_error": 11.904077095148939
+    },
+    {
+      "model": "hybrid",
+      "subgroup": "defaulted",
+      "crystals": 16,
+      "mae": 22.481943624114937,
+      "rmse": 28.119603984015512,
+      "bias": -4.02731680382757,
+      "median_abs_error": 20.233972894826074
+    },
+    {
+      "model": "hybrid",
+      "subgroup": "measured",
+      "crystals": 4,
+      "mae": 12.617379940954358,
+      "rmse": 13.814348434954542,
+      "bias": -5.436795577889423,
+      "median_abs_error": 13.308035372248327
+    }
+  ],
+  "defaulted_test_true_yield_range": [
+    0.0,
+    1.0
+  ],
+  "network_seeds": [
+    {
+      "seed": 0,
+      "model": "pretrained only",
+      "mae": 16.773901590096997
+    },
+    {
+      "seed": 0,
+      "model": "pretrained + fine-tuned",
+      "mae": 21.883384795470693
+    },
+    {
+      "seed": 0,
+      "model": "scratch network",
+      "mae": 22.736066193862417
+    },
+    {
+      "seed": 0,
+      "model": "scratch network, 500 epochs",
+      "mae": 20.79897052197025
+    },
+    {
+      "seed": 1,
+      "model": "pretrained only",
+      "mae": 16.790641256558942
+    },
+    {
+      "seed": 1,
+      "model": "pretrained + fine-tuned",
+      "mae": 21.81575378922985
+    },
+    {
+      "seed": 1,
+      "model": "scratch network",
+      "mae": 22.242654325051763
+    },
+    {
+      "seed": 1,
+      "model": "scratch network, 500 epochs",
+      "mae": 20.505862297101476
+    },
+    {
+      "seed": 2,
+      "model": "pretrained only",
+      "mae": 16.664349445092725
+    },
+    {
+      "seed": 2,
+      "model": "pretrained + fine-tuned",
+      "mae": 21.602153392119863
+    },
+    {
+      "seed": 2,
+      "model": "scratch network",
+      "mae": 21.937425793691137
+    },
+    {
+      "seed": 2,
+      "model": "scratch network, 500 epochs",
+      "mae": 20.59392994789646
+    },
+    {
+      "seed": 3,
+      "model": "pretrained only",
+      "mae": 16.732091613996076
+    },
+    {
+      "seed": 3,
+      "model": "pretrained + fine-tuned",
+      "mae": 21.778871925158956
+    },
+    {
+      "seed": 3,
+      "model": "scratch network",
+      "mae": 22.336343587918737
+    },
+    {
+      "seed": 3,
+      "model": "scratch network, 500 epochs",
+      "mae": 20.96939987091587
+    },
+    {
+      "seed": 4,
+      "model": "pretrained only",
+      "mae": 16.732751735436963
+    },
+    {
+      "seed": 4,
+      "model": "pretrained + fine-tuned",
+      "mae": 21.68009436277912
+    },
+    {
+      "seed": 4,
+      "model": "scratch network",
+      "mae": 21.90331792978809
+    },
+    {
+      "seed": 4,
+      "model": "scratch network, 500 epochs",
+      "mae": 20.819779099507787
+    }
+  ],
+  "split_sensitivity": [
+    {
+      "split_seed": 100,
+      "model": "median baseline",
+      "mae": 17.575151385378838
+    },
+    {
+      "split_seed": 100,
+      "model": "ridge",
+      "mae": 24.297257479101965
+    },
+    {
+      "split_seed": 100,
+      "model": "pretrained only",
+      "mae": 16.42160143815895
+    },
+    {
+      "split_seed": 100,
+      "model": "pretrained + fine-tuned",
+      "mae": 24.276916336088494
+    },
+    {
+      "split_seed": 100,
+      "model": "scratch network",
+      "mae": 26.101576786308602
+    },
+    {
+      "split_seed": 100,
+      "model": "physics only",
+      "mae": 16.38773438499991
+    },
+    {
+      "split_seed": 100,
+      "model": "hybrid",
+      "mae": 23.42094315513488
+    },
+    {
+      "split_seed": 101,
+      "model": "median baseline",
+      "mae": 14.705125006658543
+    },
+    {
+      "split_seed": 101,
+      "model": "ridge",
+      "mae": 22.647433124095667
+    },
+    {
+      "split_seed": 101,
+      "model": "pretrained only",
+      "mae": 13.67133746857177
+    },
+    {
+      "split_seed": 101,
+      "model": "pretrained + fine-tuned",
+      "mae": 22.572855338730363
+    },
+    {
+      "split_seed": 101,
+      "model": "scratch network",
+      "mae": 21.494924418272724
+    },
+    {
+      "split_seed": 101,
+      "model": "physics only",
+      "mae": 13.556478582342752
+    },
+    {
+      "split_seed": 101,
+      "model": "hybrid",
+      "mae": 22.62231312871171
+    },
+    {
+      "split_seed": 102,
+      "model": "median baseline",
+      "mae": 27.050295040594346
+    },
+    {
+      "split_seed": 102,
+      "model": "ridge",
+      "mae": 23.71983689501257
+    },
+    {
+      "split_seed": 102,
+      "model": "pretrained only",
+      "mae": 27.73259922892904
+    },
+    {
+      "split_seed": 102,
+      "model": "pretrained + fine-tuned",
+      "mae": 23.55014591905505
+    },
+    {
+      "split_seed": 102,
+      "model": "scratch network",
+      "mae": 23.364920819946228
+    },
+    {
+      "split_seed": 102,
+      "model": "physics only",
+      "mae": 27.490166416211657
+    },
+    {
+      "split_seed": 102,
+      "model": "hybrid",
+      "mae": 24.360516840451048
+    },
+    {
+      "split_seed": 103,
+      "model": "median baseline",
+      "mae": 27.1571959701467
+    },
+    {
+      "split_seed": 103,
+      "model": "ridge",
+      "mae": 25.157623773324623
+    },
+    {
+      "split_seed": 103,
+      "model": "pretrained only",
+      "mae": 23.616467018192818
+    },
+    {
+      "split_seed": 103,
+      "model": "pretrained + fine-tuned",
+      "mae": 24.70480024117472
+    },
+    {
+      "split_seed": 103,
+      "model": "scratch network",
+      "mae": 25.60373357843555
+    },
+    {
+      "split_seed": 103,
+      "model": "physics only",
+      "mae": 23.630773724001607
+    },
+    {
+      "split_seed": 103,
+      "model": "hybrid",
+      "mae": 25.203054398582807
+    },
+    {
+      "split_seed": 104,
+      "model": "median baseline",
+      "mae": 24.37825065879931
+    },
+    {
+      "split_seed": 104,
+      "model": "ridge",
+      "mae": 25.588796134712567
+    },
+    {
+      "split_seed": 104,
+      "model": "pretrained only",
+      "mae": 24.640781336371965
+    },
+    {
+      "split_seed": 104,
+      "model": "pretrained + fine-tuned",
+      "mae": 24.739543771496347
+    },
+    {
+      "split_seed": 104,
+      "model": "scratch network",
+      "mae": 24.369548564456387
+    },
+    {
+      "split_seed": 104,
+      "model": "physics only",
+      "mae": 24.611050438140285
+    },
+    {
+      "split_seed": 104,
+      "model": "hybrid",
+      "mae": 25.803736852537543
+    }
+  ]
+}
